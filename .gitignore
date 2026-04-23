@@ -1,0 +1,38 @@
+# Virtual environment
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# AWS credentials (NEVER commit these!)
+.aws/
+credentials.json
+*.pem
+*.key
+
+# Output files
+output/
+*.csv
+*.json
+*.html
+*.pdf
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/

@@ -1,0 +1,23 @@
+# Insecure Dockerfile for testing
+
+# Issue 1: Using latest tag (not pinned)
+FROM ubuntu:latest
+
+# Issue 2: Running as root (no USER directive)
+
+# Issue 3: Exposing unnecessary ports
+EXPOSE 22 3306 5432
+
+# Issue 4: Installing packages without cleanup
+RUN apt-get update && \
+    apt-get install -y curl wget netcat
+
+# Issue 5: Hardcoded secrets
+ENV DATABASE_PASSWORD="super_secret_password"
+ENV API_KEY="sk-1234567890abcdef"
+
+# Issue 6: No health check
+COPY app.py /app/
+WORKDIR /app
+
+CMD ["python3", "app.py"]

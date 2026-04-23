@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:latest  # Issue 1: Using :latest tag
+        ports:
+        - containerPort: 80
+        
+        # Issue 2: Running as root (no securityContext)
+        # Issue 3: No resource limits
+        
+        securityContext:
+          privileged: true  # Issue 4: Privileged container
+          allowPrivilegeEscalation: true
+        
+        env:
+        - name: DB_PASSWORD
+          value: "hardcoded_password"  # Issue 5: Hardcoded secret
